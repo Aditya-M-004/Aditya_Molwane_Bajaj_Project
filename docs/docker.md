@@ -16,7 +16,15 @@ installed, only Docker Desktop.
 
 Optional sample data (fictional loans), after the services have started once:
 
+In Windows Command Prompt:
+
+    type database\sample-data.sql | docker compose exec -T mysql sh -c "mysql -uroot -p\"$MYSQL_ROOT_PASSWORD\""
+
+In Git Bash, Linux or macOS:
+
     docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' < database/sample-data.sql
+
+MySQL prints a warning about using a password on the command line. It is harmless.
 
 ## Useful commands
 

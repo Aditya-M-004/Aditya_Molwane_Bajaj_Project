@@ -2,6 +2,8 @@
 
 Exact steps to configure, build, start, verify and stop every component. Commands are shown for Windows (cmd or PowerShell); on macOS or Linux use the same commands with `/` in paths.
 
+> **Quick alternative:** with Docker Desktop installed you can skip Steps 1 to 6 and run `docker compose up --build` instead. See [docker.md](docker.md). The steps below are the manual way.
+
 ## Ports and startup order
 
 | Order | Component | Port |
