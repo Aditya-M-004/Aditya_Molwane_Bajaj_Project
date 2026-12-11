@@ -153,7 +153,17 @@ Partial means the run confirmed the main point but not every detail of the expec
 
 ## 13. Screenshots / demo
 
-Screenshots of the running application and the test runs are in [docs/screenshots](docs/screenshots/README.md): service registry, login, customer dashboard, loan detail, prepayment simulator, add-loan estimate, admin dashboard, admin loans, customers, bank catalogue, unit test runs, Postman run and a 403 check. Demo video link: _add here if required_.
+All screenshots are also listed in [docs/screenshots](docs/screenshots/README.md). Demo video link: _add here if required_.
+
+<table>
+<tr><td align="center" width="50%"><img src="docs/screenshots/02-login.png" alt="Login with demo-account buttons" width="100%"><br><sub>Login with demo-account buttons</sub></td><td align="center" width="50%"><img src="docs/screenshots/18-customer-dashboard.png" alt="Customer dashboard: KPIs, chart and reminders" width="100%"><br><sub>Customer dashboard: KPIs, chart and reminders</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/19-add-loan-estimate.png" alt="Add loan with live EMI estimate" width="100%"><br><sub>Add loan with live EMI estimate</sub></td><td align="center" width="50%"><img src="docs/screenshots/06-loan-detail-schedule.png" alt="Loan detail with repayment schedule" width="100%"><br><sub>Loan detail with repayment schedule</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/08-prepayment-simulator.png" alt="Prepayment simulator" width="100%"><br><sub>Prepayment simulator</sub></td><td align="center" width="50%"><img src="docs/screenshots/14-admin-dashboard.png" alt="Admin portfolio dashboard" width="100%"><br><sub>Admin portfolio dashboard</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/15-admin-loans.png" alt="Admin: all loans with filters" width="100%"><br><sub>Admin: all loans with filters</sub></td><td align="center" width="50%"><img src="docs/screenshots/17-admin-banks.png" alt="Admin: bank catalogue" width="100%"><br><sub>Admin: bank catalogue</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/16-admin-customers.png" alt="Admin: customers" width="100%"><br><sub>Admin: customers</sub></td><td align="center" width="50%"><img src="docs/screenshots/01-eureka-dashboard.png" alt="Eureka: registered services" width="100%"><br><sub>Eureka: registered services</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/11-postman-run.png" alt="Postman collection run" width="100%"><br><sub>Postman collection run</sub></td><td align="center" width="50%"><img src="docs/screenshots/20-forbidden-403.png" alt="403 for a customer on an admin endpoint" width="100%"><br><sub>403 for a customer on an admin endpoint</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/12-unit-tests-loan-service.png" alt="loan-service unit tests" width="100%"><br><sub>loan-service unit tests</sub></td><td align="center" width="50%"><img src="docs/screenshots/12-unit-tests-auth-service.png" alt="auth-service unit tests" width="100%"><br><sub>auth-service unit tests</sub></td></tr>
+</table>
 
 ## 14. Known limitations and future enhancements
 
