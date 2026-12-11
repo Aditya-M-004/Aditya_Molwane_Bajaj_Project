@@ -140,9 +140,20 @@ All created automatically by auth-service the first time it starts with an empty
 - API tests: import the Postman collection and run it with the Collection Runner (services must be running).
 - Frontend and database: manual test cases in [docs/test-cases/test-cases.md](docs/test-cases/test-cases.md).
 
+Results from the last run (10-11 Dec 2026):
+
+| Check | Result |
+| --- | --- |
+| loan-service unit tests | 35 tests, 0 failures |
+| auth-service unit tests | 10 tests, 0 failures |
+| Postman collection (41 requests) | 59 of 59 checks passed |
+| Manual test cases (70) | 40 Pass, 15 Partial, 15 Skipped; the reason for every Partial and Skipped case is written in the file |
+
+Partial means the run confirmed the main point but not every detail of the expected result. Skipped cases are low-risk or covered by the unit tests.
+
 ## 13. Screenshots / demo
 
-Screenshots go in `docs/screenshots/` (see the checklist in that folder). Demo video link: _add here if required_.
+Screenshots of the running application and the test runs are in [docs/screenshots](docs/screenshots/README.md): service registry, login, customer dashboard, loan detail, prepayment simulator, add-loan estimate, admin dashboard, admin loans, customers, bank catalogue, unit test runs, Postman run and a 403 check. Demo video link: _add here if required_.
 
 ## 14. Known limitations and future enhancements
 
