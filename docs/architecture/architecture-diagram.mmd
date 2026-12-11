@@ -1,0 +1,17 @@
+flowchart LR
+    Browser["Angular app<br/>(browser, port 4200)"]
+    GW["API Gateway<br/>port 8080"]
+    AUTH["auth-service<br/>port 8081"]
+    LOAN["loan-service<br/>port 8082"]
+    REG["Service Registry<br/>(Eureka, port 8761)"]
+    ADB[("auth_db<br/>users + roles")]
+    LDB[("loan_db<br/>banks, loans, installments")]
+
+    Browser -->|"HTTP + JWT"| GW
+    GW -->|"/api/auth/**"| AUTH
+    GW -->|"/api/loans/**, /api/banks/**, /api/admin/**"| LOAN
+    AUTH --> ADB
+    LOAN --> LDB
+    AUTH -.->|"registers"| REG
+    LOAN -.->|"registers"| REG
+    GW -.->|"looks up services"| REG

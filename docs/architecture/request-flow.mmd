@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor U as User
+    participant A as Angular app
+    participant G as API Gateway :8080
+    participant R as Eureka :8761
+    participant L as loan-service :8082
+    participant D as MySQL loan_db
+
+    U->>A: Open a loan
+    A->>G: GET /api/loans/5 (Authorization: Bearer JWT)
+    G->>R: Where is loan-service?
+    R-->>G: localhost:8082
+    G->>L: GET /api/loans/5
+    L->>L: Verify JWT, read user id
+    L->>D: SELECT loan and installments for this user
+    D-->>L: Rows
+    L-->>G: 200 JSON (loan + schedule)
+    G-->>A: 200 JSON
+    A-->>U: Show the repayment schedule

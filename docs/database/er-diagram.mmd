@@ -1,0 +1,44 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar full_name
+        varchar password_hash
+        varchar role "CUSTOMER or ADMIN"
+        datetime created_at
+    }
+    BANKS {
+        bigint id PK
+        varchar name UK
+        varchar short_code
+        varchar bank_type
+        decimal base_rate
+    }
+    LOANS {
+        bigint id PK
+        bigint user_id "reference to USERS.id, no FK"
+        varchar lender_name
+        varchar loan_type
+        decimal principal
+        decimal annual_interest_rate
+        int tenure_months
+        date start_date
+        decimal emi_amount
+        varchar status
+        datetime created_at
+    }
+    INSTALLMENTS {
+        bigint id PK
+        bigint loan_id FK
+        int installment_no
+        date due_date
+        decimal emi_amount
+        decimal principal_component
+        decimal interest_component
+        decimal balance_after
+        varchar status
+        date paid_date
+    }
+    LOANS ||--o{ INSTALLMENTS : "has many"
+    USERS ||..o{ LOANS : "owns (user_id, across databases)"
+    BANKS ||..o{ LOANS : "lender name copied at creation (no FK)"
