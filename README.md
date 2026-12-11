@@ -113,6 +113,10 @@ npm install
 ng serve
 ```
 
+## 9a. Run with Docker (optional)
+
+With Docker Desktop installed, copy `.env.example` to `.env`, set `DB_PASSWORD` and `JWT_SECRET`, then run `docker compose up --build` and open http://localhost:4200. Details and troubleshooting: [docs/docker.md](docs/docker.md).
+
 ## 10. Application URLs
 
 | What | URL |
@@ -171,10 +175,10 @@ All screenshots are also listed in [docs/screenshots](docs/screenshots/README.md
 - The JWT is stored in the browser's local storage and there is no refresh token.
 - Search and filtering of loans is done in the service layer, not in SQL (fine for a handful of loans per user).
 - Frontend has documented manual test cases, but no automated Angular unit tests yet.
-- Docker Compose is not provided; services are started one by one.
+- Docker Compose setup ([docs/docker.md](docs/docker.md)) was run successfully on the author's Windows machine only; it is for local use, not a production deployment (no HTTPS, secrets come from a local `.env`).
 - The admin role is read-only for loans by design (no editing or paying on a customer's behalf).
 - Loans store the lender name as a copy, not a foreign key to the bank catalogue, so changing the catalogue never alters loan history.
-- Possible next steps: notification-service with scheduled e-mail reminders, floating-rate loans, prepayment that reduces the EMI instead of the tenure, Docker Compose, a refresh-token flow, an admin audit log.
+- Possible next steps: notification-service with scheduled e-mail reminders, floating-rate loans, prepayment that reduces the EMI instead of the tenure, a refresh-token flow, an admin audit log.
 
 ## 15. Participants and acknowledgements
 

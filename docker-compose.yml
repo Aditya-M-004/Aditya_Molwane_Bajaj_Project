@@ -1,0 +1,95 @@
+# Runs the whole system: MySQL, service registry, auth-service, loan-service, API gateway
+# and the Angular app.
+#
+#   1. Copy .env.example to .env and set DB_PASSWORD and JWT_SECRET
+#   2. docker compose up --build
+#   3. Open http://localhost:4200
+#
+# Stop the services you started by hand (ports 8080-8082, 8761, 4200) first.
+# MySQL is not published to your PC (the services reach it inside Docker), so it cannot clash
+# with a MySQL installed on your PC.
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Creates auth_db and loan_db with their tables on the first start only
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  service-registry:
+    build:
+      context: ./backend
+      args:
+        SERVICE: service-registry
+    ports:
+      - "8761:8761"
+
+  auth-service:
+    build:
+      context: ./backend
+      args:
+        SERVICE: auth-service
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file}
+      JWT_EXPIRY_MINUTES: ${JWT_EXPIRY_MINUTES:-60}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      service-registry:
+        condition: service_started
+
+  loan-service:
+    build:
+      context: ./backend
+      args:
+        SERVICE: loan-service
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      service-registry:
+        condition: service_started
+
+  api-gateway:
+    build:
+      context: ./backend
+      args:
+        SERVICE: api-gateway
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://service-registry:8761/eureka/
+    ports:
+      - "8080:8080"
+    depends_on:
+      - service-registry
+      - auth-service
+      - loan-service
+
+  frontend:
+    build:
+      context: ./frontend/angular-app
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  mysql-data:
