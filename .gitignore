@@ -1,0 +1,22 @@
+# Build output and dependencies
+target/
+dist/
+.angular/
+node_modules/
+
+# Secrets and local configuration (never commit these)
+.env
+*.env.local
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
